@@ -1,10 +1,401 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Areej CI/CD1 Project</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Cloud Computing</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #111827;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #ff9900;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #ff9900;
+}
+
+.hero {
+    min-height: 580px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #111827, #172b46);
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #ff9900;
+}
+
+.hero p {
+    max-width: 700px;
+    color: #cbd5e1;
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 28px;
+    background: #ff9900;
+    color: #111827;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.btn:hover {
+    background: #e68a00;
+}
+
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.section-desc {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 45px;
+}
+
+.about {
+    text-align: center;
+    line-height: 1.9;
+    color: #cbd5e1;
+    max-width: 850px;
+    margin: auto;
+}
+
+.services {
+    background: #111827;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #ff9900;
+}
+
+.card .icon {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: #ff9900;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.architecture {
+    text-align: center;
+}
+
+.architecture-flow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.flow-box {
+    background: #1e293b;
+    border: 1px solid #ff9900;
+    padding: 25px;
+    border-radius: 10px;
+    min-width: 130px;
+}
+
+.arrow {
+    font-size: 25px;
+    color: #ff9900;
+}
+
+.benefits {
+    background: #111827;
+}
+
+.benefit-list {
+    max-width: 750px;
+    margin: auto;
+    line-height: 2.5;
+    color: #cbd5e1;
+}
+
+.benefit-list li::marker {
+    color: #ff9900;
+}
+
+.contact {
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #111827;
+    color: #94a3b8;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>Welcome to Areej's CI/CD 111111111 Website!</h1>
+
+<header>
+    <div class="logo">☁ AWS Cloud</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Welcome to <span>AWS Cloud</span></h1>
+
+    <p>
+        Explore the power of Amazon Web Services.
+        Build, deploy, and manage applications using
+        secure, scalable, and reliable cloud computing technology.
+    </p>
+
+    <a href="#services" class="btn">Explore AWS Services</a>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About Cloud Computing</h2>
+
+    <p class="about">
+        Cloud computing provides on-demand access to computing
+        resources such as servers, storage, databases, and
+        networking over the internet. Amazon Web Services (AWS)
+        is one of the world's leading cloud computing platforms.
+        It helps businesses and developers build powerful
+        applications without managing physical infrastructure.
+    </p>
+</section>
+
+<section class="services" id="services">
+    <h2 class="section-title">AWS Cloud Services</h2>
+
+    <p class="section-desc">
+        Explore some important services offered by AWS.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🗄️</div>
+            <h3>Amazon S3</h3>
+            <p>
+                Amazon Simple Storage Service stores files,
+                images, documents, and backups securely
+                in the cloud.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>AWS Lambda</h3>
+            <p>
+                AWS Lambda runs your code without requiring
+                you to manage servers. It automatically
+                scales when needed.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔐</div>
+            <h3>AWS IAM</h3>
+            <p>
+                Identity and Access Management controls
+                user permissions and provides secure
+                access to AWS resources.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Amazon EC2</h3>
+            <p>
+                Amazon Elastic Compute Cloud provides
+                virtual servers to run applications
+                and websites.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="architecture" id="architecture">
+    <h2 class="section-title">Cloud Architecture</h2>
+
+    <p class="section-desc">
+        A simple example of how cloud services work together.
+    </p>
+
+    <div class="architecture-flow">
+
+        <div class="flow-box">
+            🌐<br><br>
+            <b>User</b>
+        </div>
+
+        <div class="arrow">➜</div>
+
+        <div class="flow-box">
+            🖥️<br><br>
+            <b>Application</b>
+        </div>
+
+        <div class="arrow">➜</div>
+
+        <div class="flow-box">
+            ⚡<br><br>
+            <b>Lambda</b>
+        </div>
+
+        <div class="arrow">➜</div>
+
+        <div class="flow-box">
+            🗄️<br><br>
+            <b>S3 Storage</b>
+        </div>
+
+    </div>
+</section>
+
+<section class="benefits">
+    <h2 class="section-title">Benefits of AWS</h2>
+
+    <ul class="benefit-list">
+        <li>Scalable cloud infrastructure</li>
+        <li>Pay-as-you-go pricing model</li>
+        <li>High availability and reliability</li>
+        <li>Strong security and access management</li>
+        <li>Global infrastructure</li>
+        <li>Flexible computing and storage solutions</li>
+    </ul>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">Start Your Cloud Journey</h2>
+
+    <p class="section-desc">
+        Learn AWS and explore the future of cloud computing.
+    </p>
+
+    <a class="btn"
+       href="https://aws.amazon.com/"
+       target="_blank">
+       Visit Official AWS Website
+    </a>
+</section>
+
+<footer>
+    <p>© 2026 AWS Cloud Computing Website | Educational Project</p>
+    <p>Designed with HTML, CSS and JavaScript-ready structure.</p>
+</footer>
+
 </body>
 </html>
