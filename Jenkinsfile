@@ -5,10 +5,7 @@ pipeline {
         DOCKER_IMAGE   = "hamza1212111/areej-web-app"
         DOCKER_SERVER  = "32.237.90.220"
         CONTAINER_NAME = "areej-web-app"
-    }
-
-    tools {
-        'hudson.plugins.sonar.SonarRunnerInstallation' 'SonarQubeScanner'
+        SCANNER_HOME   = tool 'SonarQubeScanner'
     }
 
     stages {
@@ -22,7 +19,7 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     sh '''
-                        $SCANNER_HOME/bin/sonar-scanner \
+                        ${SCANNER_HOME}/bin/sonar-scanner \
                         -Dsonar.projectKey=areej-web-app \
                         -Dsonar.projectName=areej-web-app \
                         -Dsonar.sources=.
