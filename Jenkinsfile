@@ -2,9 +2,13 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE  = "hamza1212111/areej-web-app"
-        DOCKER_SERVER = "54.252.231.93"
-        SCANNER_HOME  = tool 'SonarQubeScanner'
+        DOCKER_IMAGE   = "hamza1212111/areej-web-app"
+        DOCKER_SERVER  = "32.237.90.220"
+        CONTAINER_NAME = "areej-web-app"
+    }
+
+    tools {
+        'hudson.plugins.sonar.SonarRunnerInstallation' 'SonarQubeScanner'
     }
 
     stages {
@@ -18,7 +22,7 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     sh '''
-                        ${SCANNER_HOME}/bin/sonar-scanner \
+                        $SCANNER_HOME/bin/sonar-scanner \
                         -Dsonar.projectKey=areej-web-app \
                         -Dsonar.projectName=areej-web-app \
                         -Dsonar.sources=.
@@ -42,14 +46,14 @@ pipeline {
         stage('4. Deploy to Docker-Server') {
             steps {
                 sshagent(['docker-server-ssh']) {
-                    sh '''
-                        ssh -o StrictHostKeyChecking=no ubuntu@${DOCKER_SERVER} "
+                    sh """
+                        ssh -o StrictHostKeyChecking=no ubuntu@${DOCKER_SERVER} '
                             docker pull ${DOCKER_IMAGE}:latest &&
-                            docker stop areej-web-app || true &&
-                            docker rm areej-web-app || true &&
-                            docker run -d --name areej-web-app --restart always -p 8081:80 ${DOCKER_IMAGE}:latest
-                        "
-                    '''
+                            docker stop ${CONTAINER_NAME} || true &&
+                            docker rm ${CONTAINER_NAME} || true &&
+                            docker run -d --name ${CONTAINER_NAME} --restart always -p 8081:80 ${DOCKER_IMAGE}:latest
+                        '
+                    """
                 }
             }
         }
