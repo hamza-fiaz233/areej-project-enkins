@@ -51,7 +51,7 @@ pipeline {
                             docker pull ${DOCKER_IMAGE}:latest &&
                             docker stop ${CONTAINER_NAME} || true &&
                             docker rm ${CONTAINER_NAME} || true &&
-                            docker run -d --name ${CONTAINER_NAME} --restart always -p 8081:80 ${DOCKER_IMAGE}:latest
+                            docker run -d --name ${CONTAINER_NAME} --restart always -p 80:80 ${DOCKER_IMAGE}:latest
                         '
                     """
                 }
